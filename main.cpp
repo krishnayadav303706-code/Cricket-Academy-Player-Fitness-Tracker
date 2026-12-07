@@ -122,4 +122,42 @@ public:
         }
     }
 };
+int main() {
+    FitnessTracker obj;
+    int choice;
 
+    do {
+        cout << "\n\n===== CRICKET ACADEMY FITNESS TRACKER =====";
+        cout << "\n1. Add Player Fitness Test";
+        cout << "\n2. View All Records";
+        cout << "\n3. Check Player Progress";
+        cout << "\n4. Exit";
+
+        cout << "\n\nEnter Your Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                obj.addTest();
+                break;
+
+            case 2:
+                obj.viewRecords();
+                break;
+
+            case 3:
+                obj.checkProgress();
+                break;
+
+            case 4:
+                cout << "\nThank You for Using Our Project!";
+                break;
+
+            default:
+                cout << "\nInvalid Choice!";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
