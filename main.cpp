@@ -58,3 +58,68 @@ public:
 
         file.close();
     }
+     void checkProgress() {
+        ifstream file("fitness.txt");
+
+        string player, tempName, tempDate;
+        float sprint, oldTime = 0, newTime = 0;
+        int end, oldEndurance = 0, newEndurance = 0;
+        int count = 0;
+
+        if (!file) {
+            cout << "\nNo Records Found!\n";
+            return;
+        }
+
+        cout << "\nEnter Player Name: ";
+        cin >> player;
+
+        while (file >> tempName >> sprint >> end >> tempDate) {
+            if (tempName == player) {
+                if (count == 0) {
+                    oldTime = sprint;
+                    oldEndurance = end;
+                }
+
+                newTime = sprint;
+                newEndurance = end;
+                count++;
+            }
+        }
+
+        file.close();
+
+        if (count == 0) {
+            cout << "\nPlayer Not Found!\n";
+            return;
+        }
+
+        cout << "\n--- FITNESS PROGRESS REPORT ---\n";
+        cout << "Total Tests: " << count << endl;
+        cout << "Latest Sprint Time: " << newTime << endl;
+        cout << "Latest Endurance: " << newEndurance << endl;
+
+        if (count > 1) {
+            cout << "\nSprint Progress: ";
+
+            if (newTime < oldTime)
+                cout << "Improved!";
+            else if (newTime > oldTime)
+                cout << "Decreased!";
+            else
+                cout << "No Change!";
+
+            cout << "\nEndurance Progress: ";
+
+            if (newEndurance > oldEndurance)
+                cout << "Improved!";
+            else if (newEndurance < oldEndurance)
+                cout << "Decreased!";
+            else
+                cout << "No Change!";
+        } else {
+            cout << "\nOnly one test record available.";
+        }
+    }
+};
+
